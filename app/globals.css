@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-jetbrains: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void text-ink font-body antialiased;
+  }
+
+  ::selection {
+    background: rgba(124, 108, 255, 0.35);
+    color: #fff;
+  }
+
+  /* Visible keyboard focus, always */
+  :focus-visible {
+    outline: 2px solid #7c6cff;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #05050a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1d1d29;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a2a3a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-glass backdrop-blur-xl border border-border;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl shadow-card transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-border-strong;
+    transform: translateY(-4px);
+  }
+
+  .section-label {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-violet-glow/80;
+  }
+
+  .gradient-text {
+    @apply bg-signal-gradient bg-clip-text text-transparent;
+  }
+
+  .section {
+    @apply relative scroll-mt-8 py-20 md:py-28;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-signal-gradient px-6 py-3 font-mono text-sm font-medium text-void shadow-glow transition-transform hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border border-border-strong px-6 py-3 font-mono text-sm text-ink transition-colors hover:border-violet-glow hover:text-violet-glow;
+  }
+
+  .icon-link {
+    @apply flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-white/5 hover:text-ink;
+  }
+
+  .container-shell {
+    @apply mx-auto max-w-6xl px-6 md:px-10;
+  }
+}
