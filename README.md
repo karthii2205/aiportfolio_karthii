@@ -5,6 +5,7 @@ Personal portfolio of **Karthik M**, a final-year B.Tech Artificial Intelligence
 - Email: karthik230606@gmail.com
 - LinkedIn: https://www.linkedin.com/in/karthik-m-24832b3b9
 - GitHub: https://github.com/karthii2205
+- Portfolio: [Visit My Portfolio](https://aiportfoliokarthii-kqgm.vercel.app)
 
 Built with Next.js 15 (App Router), TypeScript, Tailwind CSS and Framer Motion.
 
